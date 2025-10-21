@@ -1,0 +1,6 @@
+Flask>=2.2.0
+pandas
+openpyxl
+gunicorn
+python-dotenv
+werkzeug

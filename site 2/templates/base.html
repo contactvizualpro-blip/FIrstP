@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{% block title %}VizualPro{% endblock %}</title>
+
+  <!-- favicon -->
+  <link rel="icon" href="{{ url_for('static', filename='images/Logo2.png') }}">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{{ url_for('index') }}">
+        <img src="{{ url_for('static', filename='images/Logo2.png') }}" alt="VizualPro" class="logo">
+        <span class="brand-text">VizualPro</span>
+      </a>
+
+      <nav class="main-nav">
+        <a href="{{ url_for('index') }}">Acasă</a>
+        <a href="{{ url_for('inscriere') }}">Înscriere</a>
+        <a href="{{ url_for('gallery') }}">Galerie</a>
+        <a href="{{ url_for('reviews') }}">Recenzii</a>
+        <a href="{{ url_for('contact') }}">Contact</a>
+        <a href="{{ url_for('admin_login') }}" class="admin-link">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="flashes">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, msg in messages %}
+            <div class="flash flash-{{ category|lower }}">{{ msg }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+    </div>
+
+    <section class="content">
+      {% block content %}{% endblock %}
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>© {{ datetime.utcnow().year }} VizualPro — Toate drepturile rezervate.</small>
+    </div>
+  </footer>
+</body>
+</html>

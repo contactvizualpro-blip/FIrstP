@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Autentificare Admin{% endblock %}
+{% block content %}
+  <h2>Autentificare Admin</h2>
+  <p class="lead">Introdu credențialele pentru a accesa panoul de administrare.</p>
+  <form method="post" class="card">
+    <label for="username">Nume utilizator</label>
+    <input id="username" name="username" type="text" required>
+    <label for="password">Parolă</label>
+    <input id="password" name="password" type="password" required>
+    <div style="display:flex; justify-content:flex-end;">
+      <button class="btn" type="submit">Autentificare</button>
+    </div>
+  </form>
+{% endblock %}

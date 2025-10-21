@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Panou Admin{% endblock %}
+{% block content %}
+  <h2>Panou Administrare</h2>
+  <p class="lead">Bine ai venit, <strong>Alin</strong>. Aici vezi statistici rapide.</p>
+
+  <div class="grid">
+    <div class="card stat">
+      <h3>Recenzii</h3>
+      <p class="big">{{ recens_count }}</p>
+    </div>
+    <div class="card stat">
+      <h3>Înscrieri</h3>
+      <p class="big">{{ inscr_count }}</p>
+    </div>
+  </div>
+
+  <div style="margin-top:16px;">
+    <a class="btn" href="{{ url_for('download_file', filename='recenzii.json') }}">Descarcă recenzii (JSON)</a>
+    <a class="btn" href="{{ url_for('download_file', filename='inscrieri.xlsx') }}">Descarcă înscrieri (XLSX)</a>
+    <a class="btn ghost" href="{{ url_for('admin_logout') }}">Deconectare</a>
+  </div>
+{% endblock %}
